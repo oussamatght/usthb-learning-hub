@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guide de révision imprimable · USTHB Réseaux Informatiques</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  main { max-width: 1100px; margin: 0 auto; padding: 24px; }
+  .cover { text-align: center; padding: 80px 0 40px; }
+  .cover h1 { font: 700 40px var(--font-display); margin: 0; }
+  .cover .ar { font-size: 26px; color: var(--muted); }
+  .cover ol { text-align: start; display: inline-block; columns: 2; gap: 40px; }
+  .back { position: fixed; top: 10px; inset-inline-end: 10px; }
+  @media print { .back { display: none; } }
+</style>
+</head>
+<body class="lang-both">
+<a class="btn back" href="index.html#fiches">← Retour au site · العودة</a>
+<main id="guide"></main>
+<script src="js/core.js"></script>
+<script src="js/topo.js"></script>
+<script src="js/widgets.js"></script>
+<script src="js/content/base.js"></script>
+<script src="js/content/tp1-2.js"></script>
+<script src="js/content/tp3.js"></script>
+<script src="js/content/tp4-5.js"></script>
+<script src="js/content/tp6.js"></script>
+<script src="js/content/archi.js"></script>
+<script src="js/content/calc-cli.js"></script>
+<script src="js/content/depannage.js"></script>
+<script src="js/content/exams.js"></script>
+<script src="js/content/ref.js"></script>
+<script>
+/* Guide imprimable : toutes les pages (ou celles listées après #, séparées par des virgules), réponses visibles. */
+(function () {
+  const want = location.hash.slice(1).split(",").filter(Boolean);
+  const ids = (want.length ? want : App.ORDER.filter(id => id !== "accueil")).filter(id => App.PAGES[id]);
+  const qcmList = () => window.QCM.map((q, k) => `<div class="qa"><div class="qa-h"><span class="n">Q${k + 1}</span><span>${q.tp.toUpperCase()} · ${q.tag}</span></div>${H.bi(`<b>${q.q[0]}</b>`, `<b>${q.q[1]}</b>`)}<ol type="A">${q.o.map((o, j) => `<li${j === q.a ? ' style="font-weight:700"' : ""}>${o[0]} · <span lang="ar">${o[1]}</span>${j === q.a ? " ✓" : ""}</li>`).join("")}</ol>${H.note("ok", q.w[0], q.w[1])}</div>`).join("");
+  const g = document.getElementById("guide");
+  g.innerHTML = `<div class="cover"><h1>USTHB — Réseaux Informatiques</h1><div class="ar" lang="ar">الشبكات المعلوماتية — دليل المراجعة</div><p>Guide de révision TP1 → TP6 · français et arabe · réponses incluses</p><p class="src">Source : Cahier des Travaux Pratiques (Tout les TP.pdf). Contenus ajoutés étiquetés ; examens blancs non officiels.</p><ol>${ids.map(id => `<li>${App.PAGES[id].title}</li>`).join("")}</ol></div>` +
+    ids.map(id => { const p = App.PAGES[id]; return `<article class="guide-page" id="g-${id}"><header class="page-head"><div class="eyebrow">${p.eyebrow || ""}</div><h1>${p.title}</h1><div class="h1ar" lang="ar">${p.titleAr || ""}</div>${p.lead || ""}</header>${id === "qcm" ? qcmList() : p.body()}</article>`; }).join("");
+  ids.forEach(id => { const p = App.PAGES[id]; if (p.init) try { p.init(document.getElementById("g-" + id)); } catch (e) {} });
+  App.initWidgets(g);
+  g.querySelectorAll(".qa-a").forEach(a => a.hidden = false);
+  g.querySelectorAll("details").forEach(d => d.open = true);
+})();
+</script>
+</body>
+</html>

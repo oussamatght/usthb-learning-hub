@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SYS02 Lab — Operating Systems TPs (USTHB L3 ACAD)</title>
+  <meta name="description" content="Interactive bilingual (English / Arabic) course for SYS02 TP1, TP2 and TP3: C under Linux, system calls, files, directories, partitioning and mounting.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Top navigation bar ===== -->
+  <header class="topbar">
+    <button id="menuBtn" class="icon-btn" aria-label="Open menu">☰</button>
+    <a href="#home" class="brand"><span class="logo">S2</span><span class="brand-text">SYS02 Lab</span></a>
+
+    <div class="search-wrap">
+      <input id="search" type="search" autocomplete="off" aria-label="Search">
+      <div id="searchResults" class="search-results" hidden></div>
+    </div>
+
+    <button id="langBtn" class="pill-btn" aria-label="Switch language">عربي</button>
+    <button id="themeBtn" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+  </header>
+
+  <!-- ===== Sidebar + main content ===== -->
+  <div class="layout">
+    <aside id="sidebar" class="sidebar">
+      <nav id="nav"></nav>
+      <div class="progress-box" id="progress"></div>
+    </aside>
+    <div id="overlay" class="overlay"></div>
+
+    <main id="main">
+      <!-- Every lesson is rendered here by script.js -->
+      <article id="content"></article>
+      <nav class="pager" id="pager"></nav>
+      <footer class="footer" id="footer"></footer>
+    </main>
+  </div>
+
+  <button id="toTop" aria-label="Back to top">↑</button>
+
+  <noscript>
+    <p style="padding:80px 20px;text-align:center">This website needs JavaScript to display the lessons. / هذا الموقع يحتاج إلى JavaScript لعرض الدروس.</p>
+  </noscript>
+
+  <script src="script.js"></script>
+</body>
+</html>

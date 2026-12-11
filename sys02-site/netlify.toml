@@ -1,0 +1,13 @@
+[build]
+  # Folder that contains index.html ("." = project root)
+  publish = "."
+  # No build step for plain HTML, CSS and JS
+  command = ""
+
+# Basic security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

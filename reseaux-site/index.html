@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USTHB Réseaux Informatiques</title>
+<meta name="claude:search" content="Bilingual French and Arabic interactive networking lab covering the USTHB Réseaux practical sessions TP1 to TP6: cables, hub, switch, router, IP addressing, subnetting, MAC tables, ARP and Telnet. Readers study each TP with clickable topology diagrams, answer every booklet question, use a subnet calculator and a Cisco IOS command simulator, and practise with quizzes and mock exams. It looks like a course website with a chapter sidebar and side-by-side French and Arabic columns.">
+<meta name="description" content="Laboratoire réseau bilingue (français / arabe) : TP1 à TP6, câblage, adressage IP, sous-réseaux, MAC, ARP, Telnet, examens blancs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="lang-both">
+<header class="topbar">
+  <button id="menuBtn" class="icon-btn" aria-label="Menu" type="button">☰</button>
+  <a href="#accueil" class="brand"><span class="logo">RÉS</span><span><b>USTHB — Réseaux Informatiques</b><small>Laboratoire pratique · FR / عربي</small></span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" autocomplete="off" placeholder="Rechercher / ابحث : ARP, masque, no shutdown…" aria-label="Rechercher">
+    <div id="searchResults" class="search-results" hidden></div>
+  </div>
+  <div class="ctrl">
+    <div class="seg" role="group" aria-label="Langue">
+      <button type="button" data-lang="both" aria-pressed="true">FR+ع</button>
+      <button type="button" data-lang="fr" aria-pressed="false">FR</button>
+      <button type="button" data-lang="ar" aria-pressed="false">ع</button>
+    </div>
+    <button id="themeBtn" class="icon-btn" type="button" aria-label="Thème clair / sombre">◐</button>
+  </div>
+</header>
+<div class="layout">
+  <aside id="sidebar" class="sidebar" aria-label="Chapitres">
+    <nav id="nav"></nav>
+    <div class="progress-box" id="progress"></div>
+  </aside>
+  <div id="overlay" class="overlay"></div>
+  <main id="main">
+    <article id="content"></article>
+    <div class="done-row" id="doneRow"></div>
+    <nav class="pager" id="pager" aria-label="Pages"></nav>
+  </main>
+</div>
+<script src="js/core.js"></script>
+<script src="js/topo.js"></script>
+<script src="js/widgets.js"></script>
+<script src="js/content/base.js"></script>
+<script src="js/content/tp1-2.js"></script>
+<script src="js/content/tp3.js"></script>
+<script src="js/content/tp4-5.js"></script>
+<script src="js/content/tp6.js"></script>
+<script src="js/content/archi.js"></script>
+<script src="js/content/calc-cli.js"></script>
+<script src="js/content/depannage.js"></script>
+<script src="js/content/exams.js"></script>
+<script src="js/content/ref.js"></script>
+<script>App.start();</script>
+</body>
+</html>
