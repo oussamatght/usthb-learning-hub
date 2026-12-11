@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USTHB Learning Hub — Votre espace d'apprentissage universitaire</title>
+<meta name="description" content="USTHB Learning Hub : cours, travaux pratiques, outils interactifs et préparation aux examens, en français et en arabe. Réseaux Informatiques (TP1–TP6), SYS02, Théorie des Graphes.">
+<meta name="claude:search" content="USTHB Learning Hub, the bilingual French and Arabic home page that gathers a student's university courses: the Réseaux Informatiques networking lab (TP1 to TP6), the SYS02 operating systems lab and a Graph Theory course still being prepared. It offers a search dialog, continue-learning progress, quick tools such as a subnet calculator and Cisco command library, and links to mock exams.">
+<meta name="theme-color" content="#0b1533">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="reseaux-site/css/tokens.css">
+<link rel="stylesheet" href="assets/hub.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1533'/%3E%3Cg stroke='%233dd6c4' stroke-width='2.2' fill='none'%3E%3Cpath d='M9 22 16 10l7 12z'/%3E%3C/g%3E%3Cg fill='%238b93ff'%3E%3Ccircle cx='16' cy='10' r='3.2'/%3E%3Ccircle cx='9' cy='22' r='3.2'/%3E%3Ccircle cx='23' cy='22' r='3.2'/%3E%3C/g%3E%3C/svg%3E">
+<script>try{var t=JSON.parse(localStorage.getItem("usthb-res-theme"));if(t)document.documentElement.setAttribute("data-theme",t);if(JSON.parse(localStorage.getItem("usthb-res-lang"))==="ar"){document.documentElement.dir="rtl";document.documentElement.lang="ar";}}catch(e){}</script>
+</head>
+<body class="lang-both">
+<a class="skip" href="#main">Aller au contenu · انتقل إلى المحتوى</a>
+
+<header class="hb-top">
+  <div class="wrap">
+    <a class="hb-brand" href="#top" aria-label="USTHB Learning Hub — accueil">
+      <span class="hb-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M6 17 12 6l6 11z" stroke="#3dd6c4" stroke-width="1.8"/><circle cx="12" cy="6" r="2.6" fill="#8b93ff"/><circle cx="6" cy="17" r="2.6" fill="#8b93ff"/><circle cx="18" cy="17" r="2.6" fill="#8b93ff"/></svg></span>
+      <span class="t">USTHB Learning Hub<small><span class="fr">Espace d'apprentissage</span><span class="ar u" lang="ar"> · منصة التعلم</span></small></span>
+    </a>
+    <nav class="hb-nav" aria-label="Sections">
+      <a href="#cours"><span class="fr">Cours</span><span class="ar u" lang="ar"> الدروس</span></a>
+      <a href="#outils"><span class="fr">Outils</span><span class="ar u" lang="ar"> الأدوات</span></a>
+      <a href="#examens"><span class="fr">Examens</span><span class="ar u" lang="ar"> الامتحانات</span></a>
+    </nav>
+    <div class="hb-tools">
+      <button class="search-btn" type="button" id="openSearch" aria-haspopup="dialog" aria-label="Rechercher · بحث">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+        <span class="lbl"><span class="fr">Rechercher…</span><span class="ar u" lang="ar"> ابحث…</span></span><kbd aria-hidden="true">Ctrl K</kbd>
+      </button>
+      <div class="seg" role="group" aria-label="Langue · اللغة">
+        <button type="button" data-lang="both" aria-pressed="true" title="Français + العربية">FR + ع</button>
+        <button type="button" data-lang="fr" aria-pressed="false" title="Français" lang="fr">FR</button>
+        <button type="button" data-lang="ar" aria-pressed="false" title="العربية" lang="ar">ع</button>
+      </div>
+      <button class="icon-btn" type="button" id="themeBtn" aria-label="Thème clair / sombre"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 3a7 7 0 0 0 0 14z" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top" aria-labelledby="hTitle">
+    <div class="wrap">
+      <div>
+        <span class="kicker"><b>USTHB</b><span class="fr">Université des Sciences et de la Technologie Houari Boumediene</span><span class="ar u" lang="ar"> جامعة هواري بومدين</span></span>
+        <h1 id="hTitle">USTHB <span class="grad">Learning Hub</span></h1>
+        <p class="lead fr">Votre espace d'apprentissage universitaire.</p>
+        <p class="lead ar" lang="ar">منصتك الجامعية المتكاملة للتعلم والمراجعة.</p>
+        <p class="intro fr">Cours, travaux pratiques, schémas interactifs, outils de calcul et examens blancs, réunis en un seul endroit. Chaque notion est expliquée en français et en arabe, et chaque contenu indique sa source.</p>
+        <p class="intro ar" lang="ar">دروس وأعمال تطبيقية ومخططات تفاعلية وأدوات حساب وامتحانات تجريبية في مكان واحد. كل مفهوم مشروح بالفرنسية والعربية، وكل محتوى يذكر مصدره.</p>
+        <div class="cta">
+          <a class="btn" href="#cours"><span class="fr">Explorer les cours</span><span class="ar u" lang="ar"> استكشف الدروس</span><svg class="dir" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg></a>
+          <a class="btn ghost" id="heroContinue" href="reseaux-site/index.html#accueil"><span class="fr">Continuer l'apprentissage</span><span class="ar u" lang="ar"> واصل التعلم</span></a>
+        </div>
+      </div>
+
+      <!-- original artwork: a graph G=(V,E) whose vertices turn into network devices -->
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 540 500" id="heroArt">
+          <circle class="halo" cx="300" cy="230" r="150"/>
+          <g id="edges">
+            <path id="e1" class="e" d="M90 120 L210 80"/>
+            <path id="e2" class="e hot" d="M210 80 L300 230"/>
+            <path id="e3" class="e" d="M90 120 L150 260"/>
+            <path id="e4" class="e hot" d="M150 260 L300 230"/>
+            <path id="e5" class="e" d="M210 80 L380 70"/>
+            <path id="e6" class="e net" d="M300 230 L440 180"/>
+            <path id="e7" class="e net" d="M300 230 L420 340"/>
+            <path id="e8" class="e net cross" d="M440 180 L500 280"/>
+            <path id="e9" class="e" d="M150 260 L190 400"/>
+            <path id="e10" class="e" d="M190 400 L300 230"/>
+            <path id="e11" class="e net" d="M420 340 L330 430"/>
+            <path id="e12" class="e net" d="M420 340 L500 420"/>
+          </g>
+          <!-- graph-theory side -->
+          <circle class="v" cx="90" cy="120" r="9"/><circle class="v hot" cx="210" cy="80" r="10"/><circle class="v" cx="150" cy="260" r="9"/>
+          <circle class="v" cx="380" cy="70" r="8"/><circle class="v" cx="190" cy="400" r="9"/>
+          <text class="lbl" x="62" y="104">v₁</text><text class="lbl" x="200" y="60">v₂</text><text class="lbl" x="118" y="282">v₃</text><text class="lbl" x="392" y="58">v₄</text><text class="lbl" x="160" y="428">v₅</text>
+          <!-- router at the centre -->
+          <g transform="translate(300 230)"><circle class="dev" r="26"/><path class="devg" d="M-12 -4h24m-6-6 6 6-6 6M12 4h-24m6-6-6 6 6 6"/></g>
+          <!-- switches / hosts -->
+          <g transform="translate(440 180)"><rect class="dev" x="-24" y="-13" width="48" height="26" rx="5"/><path class="devg" d="M-14 0h28M-14 -5h4m6 0h4m6 0h4"/></g>
+          <g transform="translate(420 340)"><rect class="dev" x="-24" y="-13" width="48" height="26" rx="5"/><path class="devg" d="M-14 0h28M-14 -5h4m6 0h4m6 0h4"/></g>
+          <g transform="translate(500 280)"><rect class="dev" x="-15" y="-12" width="30" height="20" rx="3"/><path class="devg" d="M-8 14h16"/></g>
+          <g transform="translate(330 430)"><rect class="dev" x="-15" y="-12" width="30" height="20" rx="3"/><path class="devg" d="M-8 14h16"/></g>
+          <g transform="translate(500 420)"><rect class="dev" x="-15" y="-12" width="30" height="20" rx="3"/><path class="devg" d="M-8 14h16"/></g>
+          <text class="lbl" x="326" y="276">R1 · Fa0/0</text>
+          <text class="lbl" x="452" y="214">SW1</text>
+          <!-- floating notation cards -->
+          <g transform="translate(18 300)"><rect class="card-f" width="118" height="46" rx="10"/><text class="lbl big" x="14" y="29">G = (V, E)</text></g>
+          <g transform="translate(330 120)"><rect class="card-f" width="176" height="46" rx="10"/><text class="lbl big" x="14" y="29">192.168.1.0/26</text></g>
+          <g transform="translate(220 452)"><rect class="card-f" width="130" height="40" rx="10"/><text class="lbl" x="14" y="25">d(v₂) = 3</text></g>
+          <g id="pkts"></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTINUE ================= -->
+  <div class="wrap">
+    <div class="cont" id="continue" aria-live="polite"></div>
+  </div>
+
+  <!-- ================= COURSES ================= -->
+  <section class="blk" id="cours" aria-labelledby="coursT">
+    <div class="wrap">
+      <div class="blk-h rv">
+        <div><div class="eb"><span class="fr">Cours</span><span class="ar u" lang="ar"> الدروس</span></div>
+          <h2 id="coursT"><span class="fr">Vos modules</span><span class="ar" lang="ar">مقاييسك</span></h2></div>
+        <div class="blk-d"><p class="fr">Chaque module est un manuel interactif : lecture bilingue, schémas cliquables, exercices corrigés et suivi de progression.</p>
+        <p class="ar" lang="ar">كل مقياس كتاب تفاعلي: قراءة بلغتين، ومخططات قابلة للنقر، وتمارين محلولة، ومتابعة للتقدم.</p></div>
+      </div>
+
+      <!-- Réseaux Informatiques -->
+      <article class="course rv" aria-labelledby="resT">
+        <div class="txt">
+          <span class="tag">RÉSEAUX · TP1 → TP6</span>
+          <h3 id="resT">Réseaux Informatiques<span class="ar" lang="ar">الشبكات المعلوماتية</span></h3>
+          <p class="desc fr">Laboratoire virtuel du module <em>Réseau : concepts de base</em>. Câblage, adressage IP et sous-réseaux, configuration de routeurs Cisco, hub contre switch, tables MAC, ARP et Telnet, à partir du cahier de TP officiel.</p>
+          <p class="desc ar" lang="ar">مخبر افتراضي لمقياس «الشبكات: مفاهيم أساسية»: الكوابل، وعنونة IP والشبكات الفرعية، وضبط موجّهات سيسكو، والموزّع مقابل المبدّل، وجداول MAC، وARP، وTelnet، انطلاقًا من كراس الأعمال التطبيقية الرسمي.</p>
+          <ul class="facts">
+            <li><b>6</b> TP</li><li><b>63</b> <span class="fr">questions corrigées</span><span class="ar u" lang="ar"> سؤالًا محلولًا</span></li>
+            <li><b>32</b> QCM</li><li><b>3</b> <span class="fr">examens blancs</span><span class="ar u" lang="ar"> امتحانات تجريبية</span></li>
+            <li><b>12</b> <span class="fr">pannes guidées</span><span class="ar u" lang="ar"> عطلًا موجّهًا</span></li>
+          </ul>
+          <ul class="tp-list">
+            <li><a href="reseaux-site/index.html#tp1"><span class="n">TP1</span><span class="fr">Environnement et câbles</span><span class="ar" lang="ar">بيئة العمل والكوابل</span></a></li>
+            <li><a href="reseaux-site/index.html#tp2"><span class="n">TP2</span><span class="fr">Réseau local</span><span class="ar" lang="ar">شبكة محلية</span></a></li>
+            <li><a href="reseaux-site/index.html#tp3"><span class="n">TP3</span><span class="fr">Sous-réseaux et routeurs</span><span class="ar" lang="ar">الشبكات الفرعية والموجّهات</span></a></li>
+            <li><a href="reseaux-site/index.html#tp4"><span class="n">TP4</span><span class="fr">Hub, switch et MAC</span><span class="ar" lang="ar">الموزّع والمبدّل و MAC</span></a></li>
+            <li><a href="reseaux-site/index.html#tp5"><span class="n">TP5</span><span class="fr">Protocole ARP</span><span class="ar" lang="ar">بروتوكول ARP</span></a></li>
+            <li><a href="reseaux-site/index.html#tp6"><span class="n">TP6</span><span class="fr">Telnet</span><span class="ar" lang="ar">بروتوكول Telnet</span></a></li>
+          </ul>
+          <div class="cta" style="margin-top:8px">
+            <a class="btn" href="reseaux-site/index.html#accueil"><span class="fr">Ouvrir le laboratoire</span><span class="ar u" lang="ar"> افتح المخبر</span></a>
+            <a class="btn ghost" href="reseaux-site/index.html#archi"><span class="fr">Topologie complexe</span><span class="ar u" lang="ar"> البنية المعقدة</span></a>
+          </div>
+        </div>
+        <div class="vis" aria-hidden="true">
+          <!-- the course's own two-LAN training topology (simplified) -->
+          <svg viewBox="0 0 520 330">
+            <rect class="z" x="12" y="14" width="232" height="300" rx="14"/><text x="26" y="36" class="h">LAN1 · 192.168.1.0/24</text>
+            <rect class="z b" x="276" y="14" width="232" height="300" rx="14"/><text x="290" y="36" class="h">LAN2 · 192.168.2.0/24</text>
+            <path class="ln" d="M260 70 L128 120"/><path class="ln" d="M260 70 L392 120"/>
+            <path class="ln x" d="M128 120 L128 200"/><path class="ln x" d="M392 120 L392 200"/>
+            <path class="ln" d="M128 120 L50 150 M128 120 L206 150 M128 200 L70 270 M128 200 L186 270 M392 120 L314 150 M392 120 L470 150 M392 200 L330 270 M392 200 L392 270 M392 200 L454 270"/>
+            <g transform="translate(260 70)"><circle class="rt" r="22"/><text x="-8" y="4" class="h">R</text></g>
+            <text x="186" y="64">Fa0/0 .1</text><text x="290" y="64">Fa1/0 .1</text>
+            <rect class="nd" x="104" y="110" width="48" height="20" rx="4"/><text x="114" y="124">SW1</text>
+            <rect class="nd" x="104" y="190" width="48" height="20" rx="4"/><text x="114" y="204">SW2</text>
+            <rect class="nd" x="368" y="110" width="48" height="20" rx="4"/><text x="378" y="124">SW3</text>
+            <rect class="nd" x="368" y="190" width="48" height="20" rx="4"/><text x="378" y="204">HUB</text>
+            <g class="pcs"><rect class="nd" x="36" y="144" width="28" height="18" rx="3"/><rect class="nd" x="192" y="144" width="28" height="18" rx="3"/><rect class="nd" x="56" y="264" width="28" height="18" rx="3"/><rect class="nd" x="172" y="264" width="28" height="18" rx="3"/>
+              <rect class="nd" x="300" y="144" width="28" height="18" rx="3"/><rect class="nd" x="456" y="144" width="28" height="18" rx="3"/><rect class="nd" x="316" y="264" width="28" height="18" rx="3"/><rect class="nd" x="378" y="264" width="28" height="18" rx="3"/><rect class="nd" x="440" y="264" width="28" height="18" rx="3"/></g>
+            <circle class="led" cx="140" cy="116" r="3"/><circle class="led" cx="380" cy="116" r="3"/>
+            <text x="138" y="166">cross</text><text x="402" y="166">cross</text>
+          </svg>
+        </div>
+      </article>
+
+      <div class="course-row">
+        <!-- SYS02 (existing site) -->
+        <article class="course-sm rv" aria-labelledby="sysT">
+          <svg class="glyph" viewBox="0 0 170 170" aria-hidden="true"><rect x="40" y="40" width="110" height="80" rx="10" fill="none" stroke="var(--accent)" stroke-opacity=".35" stroke-width="2"/><path d="M56 66l14 12-14 12M78 92h28" stroke="var(--accent)" stroke-opacity=".6" stroke-width="3" fill="none" stroke-linecap="round"/></svg>
+          <span class="tag" style="--c:var(--accent)">SYS02 · TP1 → TP3</span>
+          <h3 id="sysT">Systèmes d'exploitation<span class="ar" lang="ar">أنظمة التشغيل</span></h3>
+          <p class="fr">Le C sous Linux, les appels système, les fichiers et répertoires, le partitionnement et le montage. Laboratoire existant, en anglais et en arabe.</p>
+          <p class="ar" lang="ar">لغة C تحت لينكس، واستدعاءات النظام، والملفات والمجلدات، والتقسيم والتركيب. مخبر موجود باللغتين الإنجليزية والعربية.</p>
+          <div class="cta" style="margin-top:6px"><a class="btn ghost" href="sys02-site/index.html"><span class="fr">Ouvrir SYS02</span><span class="ar u" lang="ar"> افتح SYS02</span></a></div>
+        </article>
+
+        <!-- ThGRA: honest empty state, no invented chapters -->
+        <article class="course-sm empty rv" aria-labelledby="thT">
+          <svg class="glyph" viewBox="0 0 170 170" aria-hidden="true"><g stroke="var(--teal)" stroke-opacity=".45" stroke-width="2"><path d="M60 50 120 60 100 120 50 110z M60 50 100 120"/></g><g fill="var(--teal)" fill-opacity=".55"><circle cx="60" cy="50" r="7"/><circle cx="120" cy="60" r="7"/><circle cx="100" cy="120" r="7"/><circle cx="50" cy="110" r="7"/></g></svg>
+          <span class="tag">ThGRA</span>
+          <h3 id="thT">Théorie des Graphes<span class="ar" lang="ar">نظرية المخططات (البيانات)</span></h3>
+          <span class="state"><span class="fr">En préparation</span><span class="ar u" lang="ar"> قيد التحضير</span></span>
+          <p class="fr">Aucun chapitre n'a encore été ajouté au dépôt. Les cours, TD et corrections de ThGRA apparaîtront ici dès qu'ils seront publiés, avec la même lecture bilingue.</p>
+          <p class="ar" lang="ar">لم يُضف أي فصل بعد إلى المستودع. ستظهر هنا دروس وتمارين وتصحيحات نظرية المخططات (البيانات) فور نشرها، بنفس القراءة ثنائية اللغة.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TOOLS ================= -->
+  <section class="blk" id="outils" aria-labelledby="toolsT">
+    <div class="wrap">
+      <div class="blk-h rv">
+        <div><div class="eb"><span class="fr">Outils</span><span class="ar u" lang="ar"> الأدوات</span></div>
+          <h2 id="toolsT"><span class="fr">Outils interactifs</span><span class="ar" lang="ar">أدوات تفاعلية</span></h2></div>
+        <div class="blk-d"><p class="fr">Des applications de travail, pas des pages à lire : calculez, configurez, cherchez.</p>
+        <p class="ar" lang="ar">تطبيقات للعمل وليست صفحات للقراءة: احسب واضبط وابحث.</p></div>
+      </div>
+      <div class="tiles">
+        <a class="tile rv" href="reseaux-site/index.html#calculs">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 7h8M8 12h2m4 0h2M8 16h2m4 0h2"/></svg></span>
+          <h3>Calculatrice IP<span class="ar" lang="ar">حاسبة IP</span></h3>
+          <p class="fr">Réseau, diffusion, plage, binaire, découpage — étape par étape.</p><p class="ar" lang="ar">الشبكة والبث والمجال والثنائي — خطوة بخطوة.</p>
+          <svg class="go" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+        </a>
+        <a class="tile t-teal rv" href="reseaux-site/index.html#commandes">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m7 10 3 2-3 2m5 1h5"/></svg></span>
+          <h3>Commandes Cisco IOS<span class="ar" lang="ar">أوامر سيسكو</span></h3>
+          <p class="fr">29 fiches avec copie, et un simulateur de terminal.</p><p class="ar" lang="ar">29 بطاقة مع النسخ ومحاكي للطرفية.</p>
+          <svg class="go" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+        </a>
+        <a class="tile t-warn rv" href="reseaux-site/index.html#depannage">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4m0 3v.01"/></svg></span>
+          <h3>Dépannage<span class="ar" lang="ar">تشخيص الأعطال</span></h3>
+          <p class="fr">12 pannes réalistes à diagnostiquer couche par couche.</p><p class="ar" lang="ar">12 عطلًا واقعيًا للتشخيص طبقة بطبقة.</p>
+          <svg class="go" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+        </a>
+        <a class="tile t-sup rv" href="reseaux-site/index.html#glossaire">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M9 9h6M9 13h4"/></svg></span>
+          <h3>Glossaire FR – AR<span class="ar" lang="ar">معجم المصطلحات</span></h3>
+          <p class="fr">64 termes techniques avec leur explication en arabe.</p><p class="ar" lang="ar">64 مصطلحًا تقنيًا مع شرحها بالعربية.</p>
+          <svg class="go" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10h12m-5-5 5 5-5 5"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EXAMS ================= -->
+  <section class="blk" id="examens" aria-labelledby="examT">
+    <div class="wrap">
+      <div class="exam-band rv">
+        <div>
+          <h2 id="examT"><span class="fr">Préparation aux examens</span><span class="ar" lang="ar">التحضير للامتحانات</span></h2>
+          <p class="fr">Mode examen chronométré avec navigation entre questions, remise de copie puis corrigé détaillé et barème. QCM corrigés instantanément.</p>
+          <p class="ar" lang="ar">وضع امتحان مؤقت مع التنقل بين الأسئلة، ثم تسليم الورقة والتصحيح المفصل وسلّم التنقيط. أسئلة متعددة الخيارات مصححة فورًا.</p>
+          <span class="warn-l">EXAMENS BLANCS — NON OFFICIELS</span>
+        </div>
+        <div class="exam-links">
+          <a href="reseaux-site/index.html#examens"><b>Examens blancs</b><span class="ar" lang="ar">امتحانات تجريبية</span><small>3 sujets · barème · 45 min → 1 h 30</small></a>
+          <a href="reseaux-site/index.html#qcm"><b>QCM corrigés</b><span class="ar" lang="ar">أسئلة متعددة الخيارات</span><small>32 questions expliquées</small></a>
+          <a href="reseaux-site/index.html#qr"><b>Questions du cahier</b><span class="ar" lang="ar">أسئلة الكراس</span><small>63 réponses, TP par TP</small></a>
+          <a href="reseaux-site/index.html#fiches"><b>Fiches de révision</b><span class="ar" lang="ar">بطاقات المراجعة</span><small>L'essentiel de chaque TP</small></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="hb-foot">
+  <div class="wrap">
+    <p class="fr">Contenus étiquetés selon leur source : officiel (cahier de TP), explication, complément, exercice nouveau, examen blanc non officiel. Aucune statistique ni donnée inventée : la progression affichée est celle enregistrée dans ce navigateur.</p>
+    <p class="ar" lang="ar">المحتوى موسوم حسب مصدره: رسمي، شرح، إضافة، تمرين جديد، امتحان تجريبي غير رسمي. لا توجد إحصائيات مختلقة: التقدم المعروض هو المحفوظ في هذا المتصفح.</p>
+    <p>USTHB Learning Hub</p>
+  </div>
+</footer>
+
+<dialog class="sd" id="searchDlg" aria-label="Recherche · بحث">
+  <div class="sd-in">
+    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+    <input id="sdQ" type="search" autocomplete="off" placeholder="Cours, TP, outil, notion… · درس، عمل تطبيقي، أداة…" aria-label="Rechercher" aria-controls="sdList" role="combobox" aria-expanded="true">
+    <kbd>Esc</kbd>
+  </div>
+  <ul class="sd-list" id="sdList" role="listbox"></ul>
+  <div class="sd-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> naviguer</span><span><kbd>Entrée</kbd> ouvrir</span></div>
+</dialog>
+
+<script src="assets/hub.js"></script>
+</body>
+</html>
