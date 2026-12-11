@@ -84,9 +84,85 @@
   });
 
   /* ---------- Examens blancs ---------- */
-  const exam = (id, lvl, lvlAr, dur, qs) => sec(id, `Examen blanc ${lvl}`, `امتحان تجريبي ${lvlAr}`, chips("exam") + BANNER + bi(`<p><b>Durée conseillée :</b> ${dur}. Documents non autorisés. Total : 20 points.</p>`, `<p><b>المدة المقترحة:</b> ${dur}. بدون وثائق. المجموع: 20 نقطة.</p>`) +
-    sub("Sujet", "الموضوع") + `<ol class="steps">${qs.map(q => `<li>${bi(q[1], q[2])}<div class="bareme">${q[0]} pt${q[0] > 1 ? "s" : ""}</div></li>`).join("")}</ol>` +
-    sub("Corrigé et barème", "التصحيح وسلّم التنقيط") + rb("", "", qs.map((q, k) => `<div class="card" style="margin:8px 0"><div class="k">Q${k + 1} · ${q[0]} pt${q[0] > 1 ? "s" : ""}</div>${bi(q[3], q[4])}${q[5] ? code(q[5], "Corrigé") : ""}</div>`).join("")));
+  /* Examen blanc : mode examen interactif à l'écran (widget « exammode »),
+     version statique sujet + corrigé seulement pour l'impression (.exam-static). */
+  window.EXAMS = window.EXAMS || {};
+  const minutes = d => { const m = d.match(/(\d+)\s*h(?:\s*(\d+))?/); return m ? 60 * +m[1] + (+m[2] || 0) : parseInt(d, 10); };
+  const exam = (id, lvl, lvlAr, dur, qs) => {
+    window.EXAMS[id] = { title: `Examen blanc ${lvl}`, titleAr: `امتحان تجريبي ${lvlAr}`, dur, min: minutes(dur), qs };
+    return sec(id, `Examen blanc ${lvl}`, `امتحان تجريبي ${lvlAr}`, chips("exam") + BANNER + bi(`<p><b>Durée conseillée :</b> ${dur}. Documents non autorisés. Total : 20 points.</p>`, `<p><b>المدة المقترحة:</b> ${dur}. بدون وثائق. المجموع: 20 نقطة.</p>`) +
+      `<div data-widget="exammode" data-exam="${id}"></div>` +
+      `<div class="exam-static">` + sub("Sujet", "الموضوع") + `<ol class="steps">${qs.map(q => `<li>${bi(q[1], q[2])}<div class="bareme">${q[0]} pt${q[0] > 1 ? "s" : ""}</div></li>`).join("")}</ol>` +
+      sub("Corrigé et barème", "التصحيح وسلّم التنقيط") + rb("", "", qs.map((q, k) => `<div class="card" style="margin:8px 0"><div class="k">Q${k + 1} · ${q[0]} pt${q[0] > 1 ? "s" : ""}</div>${bi(q[3], q[4])}${q[5] ? code(q[5], "Corrigé") : ""}</div>`).join("")) + `</div>`);
+  };
+
+  App.widgets.exammode = box => {
+    const id = box.dataset.exam, E = window.EXAMS[id]; if (!E) return;
+    const key = "exam-" + id, n = E.qs.length;
+    let st = App.store.get(key, null), cur = 0, timer = null, confirmSubmit = false;
+    const save = () => App.store.set(key, st);
+    const pts = q => `${q[0]} pt${q[0] > 1 ? "s" : ""}`;
+    const left = () => Math.max(0, E.min * 60 - Math.floor((Date.now() - st.start) / 1000));
+    const mmss = t => `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+    const answered = () => st.ans.filter(a => a && a.trim()).length;
+    const stop = () => { if (timer) clearInterval(timer); timer = null; };
+
+    function startView() {
+      stop();
+      const resume = st && !st.done;
+      box.innerHTML = `<div class="xm"><div class="xm-head"><h3>${E.title} <span class="ar" lang="ar">· ${E.titleAr}</span></h3><div class="xm-meta"><span>⏱ ${E.dur}</span><span>${n} questions</span><span>20 pts</span></div></div>
+        <div class="xm-start">${H.bi(`<p>Mode examen : un chronomètre de <b>${E.dur}</b>, une zone de réponse par question, navigation libre. Vos réponses sont enregistrées dans ce navigateur. <b>Le corrigé n'apparaît qu'après la remise de la copie.</b></p>`, `<p>وضع الامتحان: مؤقت مدته <b>${E.dur}</b>، ومنطقة إجابة لكل سؤال، وتنقّل حر. تُحفظ إجاباتك في هذا المتصفح. <b>لا يظهر التصحيح إلا بعد تسليم الورقة.</b></p>`)}
+        <div class="btn-row">${resume ? `<button class="btn" type="button" data-x="resume">Reprendre l'examen · متابعة الامتحان</button><button class="btn ghost" type="button" data-x="new">Recommencer · إعادة</button>` : `<button class="btn" type="button" data-x="new">Commencer l'examen · ابدأ الامتحان</button>`}${st && st.done ? `<button class="btn ghost" type="button" data-x="result">Voir ma dernière copie · آخر ورقة</button>` : ""}</div></div></div>`;
+    }
+    function runView() {
+      const q = E.qs[cur];
+      box.innerHTML = `<div class="xm"><div class="xm-head"><h3>${E.title}</h3><div class="xm-meta"><span>${answered()}/${n} répondues</span></div><div class="xm-timer" role="timer" aria-live="off">${mmss(left())}</div></div>
+        <div class="xm-prog"><i style="width:${100 * answered() / n}%"></i></div>
+        <div class="xm-body"><nav class="xm-nav" aria-label="Questions">${E.qs.map((x, k) => `<button type="button" data-q="${k}" class="${k === cur ? "cur" : ""}${st.ans[k] && st.ans[k].trim() ? " ans" : ""}"${k === cur ? ' aria-current="step"' : ""}>Q${k + 1} <small>${pts(x)}</small></button>`).join("")}</nav>
+        <div class="xm-q"><div class="qn">Question ${cur + 1} / ${n} · <span class="bareme">${pts(q)}</span></div>${H.bi(q[1], q[2])}
+        <label class="f">Votre réponse · إجابتك<textarea class="in" data-a rows="7" placeholder="Rédigez votre réponse… · اكتب إجابتك…">${H.esc(st.ans[cur] || "")}</textarea></label></div></div>
+        <div class="xm-foot"><div class="btn-row" style="margin:0"><button class="btn ghost" type="button" data-x="prev"${cur ? "" : " disabled"}>← Précédente</button><button class="btn ghost" type="button" data-x="next"${cur < n - 1 ? "" : " disabled"}>Suivante →</button></div>
+        <button class="btn" type="button" data-x="submit">${confirmSubmit ? `Confirmer la remise (${answered()}/${n}) · تأكيد التسليم` : "Remettre la copie · تسليم الورقة"}</button></div></div>`;
+      const ta = box.querySelector("[data-a]");
+      ta.addEventListener("input", () => { st.ans[cur] = ta.value; save(); const b = box.querySelector(`.xm-nav [data-q="${cur}"]`); b.classList.toggle("ans", !!ta.value.trim()); box.querySelector(".xm-prog i").style.width = 100 * answered() / n + "%"; box.querySelector(".xm-meta span").textContent = `${answered()}/${n} répondues`; });
+      if (!timer) timer = setInterval(() => {
+        if (!document.body.contains(box)) return stop();
+        const t = left(), el = box.querySelector(".xm-timer"); if (!el) return;
+        el.textContent = mmss(t); el.classList.toggle("low", t < 300);
+        if (t <= 0) { st.done = true; st.auto = true; save(); resultView(); }
+      }, 1000);
+    }
+    function resultView() {
+      stop();
+      st.self = st.self || [];
+      const total = () => st.self.reduce((a, b) => a + (+b || 0), 0);
+      box.innerHTML = `<div class="xm"><div class="xm-head"><h3>Correction · التصحيح — ${E.title}</h3><div class="xm-meta"><span>${st.auto ? "Temps écoulé · انتهى الوقت" : "Copie remise · تم التسليم"}</span></div></div>
+        <div class="xm-q xm-result">${H.note("info", "Comparez votre réponse au corrigé et attribuez-vous les points selon le barème. Le total s'affiche en bas.", "قارن إجابتك بالتصحيح وامنح نفسك النقاط حسب السلّم. يظهر المجموع في الأسفل.")}
+        ${E.qs.map((q, k) => `<div class="card"><div class="k">Q${k + 1} · ${pts(q)}</div>${H.bi(q[1], q[2])}
+          <div class="yours"><b>Votre réponse · إجابتك :</b>\n${H.esc(st.ans[k] || "— (sans réponse · بدون إجابة)")}</div>
+          ${H.note("ok", "<b>Corrigé :</b> " + q[3], "<b>التصحيح:</b> " + q[4])}${q[5] ? H.code(q[5], "Corrigé") : ""}
+          <label class="xm-score">Points obtenus · النقاط <input class="in" type="number" min="0" max="${q[0]}" step="0.25" data-s="${k}" value="${st.self[k] ?? ""}"> / ${q[0]}</label></div>`).join("")}
+        <p class="score" data-total>Total : ${total()} / 20</p>
+        <div class="btn-row"><button class="btn" type="button" data-x="new">Refaire l'examen · إعادة الامتحان</button></div></div></div>`;
+      box.querySelectorAll("[data-s]").forEach(i => i.addEventListener("input", () => {
+        const k = +i.dataset.s, mx = E.qs[k][0]; let v = parseFloat(i.value); if (isNaN(v)) v = ""; else v = Math.min(mx, Math.max(0, v));
+        st.self[k] = v; save(); box.querySelector("[data-total]").textContent = `Total : ${total()} / 20`;
+      }));
+      App.initWidgets(box);
+    }
+    box.addEventListener("click", e => {
+      const b = e.target.closest("[data-x],[data-q]"); if (!b) return;
+      if (b.dataset.q != null) { cur = +b.dataset.q; confirmSubmit = false; return runView(); }
+      const x = b.dataset.x;
+      if (x === "new") { st = { start: Date.now(), ans: Array(n).fill(""), done: false }; cur = 0; confirmSubmit = false; save(); runView(); }
+      if (x === "resume") runView();
+      if (x === "result") resultView();
+      if (x === "prev" && cur > 0) { cur--; confirmSubmit = false; runView(); }
+      if (x === "next" && cur < n - 1) { cur++; confirmSubmit = false; runView(); }
+      if (x === "submit") { if (!confirmSubmit) { confirmSubmit = true; runView(); box.querySelector('[data-x="submit"]').focus(); } else { st.done = true; save(); resultView(); box.scrollIntoView({ block: "start" }); } }
+    });
+    startView();
+  };
 
   App.page({
     id: "examens", group: "exam", nav: "Examens blancs", navAr: "امتحانات تجريبية", eyebrow: "Examen · 3 sujets", title: "Examens blancs (non officiels)", titleAr: "امتحانات تجريبية (غير رسمية)",

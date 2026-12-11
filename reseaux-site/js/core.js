@@ -83,6 +83,7 @@
   /* ---------- état ---------- */
   let lang = store.get("lang", "both");
   let done = store.get("done", {});
+  const closed = store.get("navClosed", {});
   App.isDone = id => !!done[id];
 
   function setLang(l) {
@@ -90,10 +91,17 @@
     document.body.classList.remove("lang-both", "lang-fr", "lang-ar");
     document.body.classList.add("lang-" + l);
     document.querySelectorAll("[data-lang]").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l ? "true" : "false"));
+    // mode arabe seul : toute l'interface passe en RTL (les codes, IP et schémas restent LTR via CSS)
+    document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    document.documentElement.lang = l === "ar" ? "ar" : "fr";
   }
   function setTheme(t) {
     if (t) document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme");
     store.set("theme", t || null);
+  }
+  function setNavOpen(open) {
+    document.body.classList.toggle("nav-open", open);
+    document.getElementById("menuBtn").setAttribute("aria-expanded", String(open));
   }
 
   function renderNav(cur) {
@@ -101,22 +109,28 @@
     nav.innerHTML = GROUPS.map(([g, fr, ar]) => {
       const items = ORDER.filter(id => PAGES[id].group === g);
       if (!items.length) return "";
-      return `<div class="nav-group"><span>${fr} · ${ar}</span>${items.map(id => {
+      // groupe repliable ; le groupe de la page courante est toujours ouvert
+      const open = items.includes(cur) || !closed[g];
+      return `<details class="nav-group" data-g="${g}"${open ? " open" : ""}><summary><span>${fr}</span><span class="g-ar">${ar}</span></summary>${items.map(id => {
         const p = PAGES[id];
-        return `<a class="nav-link${id === cur ? " active" : ""}${done[id] ? " done" : ""}" href="#${id}"><i class="dot"></i><span>${p.nav || p.title}</span><span class="nar">${p.navAr || ""}</span></a>`;
-      }).join("")}</div>`;
+        return `<a class="nav-link${id === cur ? " active" : ""}${done[id] ? " done" : ""}" href="#${id}"${id === cur ? ' aria-current="page"' : ""}><i class="dot" aria-hidden="true"></i><span class="nfr">${p.nav || p.title}</span><span class="nar" lang="ar">${p.navAr || ""}</span>${done[id] ? '<span class="sr-only"> (étudié)</span>' : ""}</a>`;
+      }).join("")}</details>`;
     }).join("");
     const study = ORDER.filter(id => PAGES[id].group !== "start");
     const n = study.filter(id => done[id]).length;
     const pct = Math.round(100 * n / study.length);
-    document.getElementById("progress").innerHTML = `Progression · التقدم : <b>${n}/${study.length}</b> (${pct}%)<div class="bar"><i style="width:${pct}%"></i></div>`;
+    document.getElementById("progress").innerHTML = `Progression · التقدم : <b>${n}/${study.length}</b> (${pct}%)<div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="${study.length}" aria-valuenow="${n}" aria-label="Pages étudiées"><i style="width:${pct}%"></i></div>`;
+    nav.querySelectorAll("details.nav-group").forEach(d => d.addEventListener("toggle", () => { closed[d.dataset.g] = !d.open; store.set("navClosed", closed); }));
   }
 
   function render(id) {
     if (!PAGES[id]) id = "accueil";
     const p = PAGES[id];
     const el = document.getElementById("content");
-    el.innerHTML = `<header class="page-head"><div class="eyebrow">${p.eyebrow || ""}</div><h1>${p.title}</h1><div class="h1ar" lang="ar">${p.titleAr || ""}</div>${p.lead || ""}</header><div class="toc" id="toc"></div>` + p.body();
+    const grp = GROUPS.find(g => g[0] === p.group);
+    const crumbs = `<nav aria-label="Fil d'Ariane"><ol class="crumbs"><li><a href="../index.html">USTHB Learning Hub</a></li><li><a href="#accueil">Réseaux Informatiques</a></li>${id !== "accueil" && grp ? `<li>${grp[1]}</li>` : ""}${id !== "accueil" ? `<li aria-current="page">${p.nav || p.title}</li>` : ""}</ol></nav>`;
+    el.classList.remove("enter"); void el.offsetWidth; el.classList.add("enter");
+    el.innerHTML = crumbs + `<header class="page-head"><div class="eyebrow">${p.eyebrow || ""}</div><h1>${p.title}</h1><div class="h1ar" lang="ar">${p.titleAr || ""}</div>${p.lead || ""}</header><div class="toc" id="toc"></div>` + p.body();
     // sommaire
     const secs = [...el.querySelectorAll("section.sec")];
     document.getElementById("toc").innerHTML = secs.length > 2 ? secs.map(s => `<button type="button" data-goto="${s.id}">${s.dataset.fr}</button>`).join("") : "";
@@ -124,8 +138,9 @@
     const i = ORDER.indexOf(id);
     const prev = ORDER[i - 1], next = ORDER[i + 1];
     document.getElementById("pager").innerHTML =
-      (prev ? `<a href="#${prev}">← ${PAGES[prev].nav || PAGES[prev].title}</a>` : "<span></span>") +
-      (next ? `<a href="#${next}">${PAGES[next].nav || PAGES[next].title} →</a>` : "");
+      (prev ? `<a class="prev" href="#${prev}"><small>← Précédent · السابق</small>${PAGES[prev].nav || PAGES[prev].title}</a>` : "") +
+      (next ? `<a class="next" href="#${next}"><small>Suivant · التالي →</small>${PAGES[next].nav || PAGES[next].title}</a>` : "");
+    store.set("last", { id, t: Date.now() });
     const dr = document.getElementById("doneRow");
     dr.innerHTML = p.group === "start" ? "" : `<button class="btn${done[id] ? "" : " ghost"}" type="button" id="doneBtn">${done[id] ? "✓ Étudié · تمت المراجعة" : "Marquer comme étudié · تحديد كمُراجَع"}</button>`;
     const db = document.getElementById("doneBtn");
@@ -134,7 +149,7 @@
     if (p.init) p.init(el);
     App.initWidgets(el);
     document.title = (id === "accueil" ? "" : (p.nav || p.title) + " · ") + "USTHB Réseaux Informatiques";
-    document.body.classList.remove("nav-open");
+    setNavOpen(false);
   }
   App.render = render;
   App.go = (id, anchor) => {
@@ -190,7 +205,9 @@
         INDEX.push({ id, anchor: s.id, title: s.dataset.fr, where: p.nav || p.title, text: norm(s.textContent) });
       });
       tmp.querySelectorAll(".qa").forEach(q => {
-        INDEX.push({ id, anchor: q.id, title: q.querySelector(".qa-q .fr").textContent.slice(0, 90), where: (p.nav || p.title) + " · Q&R", text: norm(q.textContent) });
+        const question = q.querySelector(".qa-q .fr");
+        if (!question) return;
+        INDEX.push({ id, anchor: q.id, title: question.textContent.slice(0, 90), where: (p.nav || p.title) + " · Q&R", text: norm(q.textContent) });
       });
     });
   }
@@ -217,12 +234,38 @@
       const cur = document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       setTheme(cur === "dark" ? "light" : "dark");
     };
-    document.getElementById("menuBtn").onclick = () => document.body.classList.toggle("nav-open");
-    document.getElementById("overlay").onclick = () => document.body.classList.remove("nav-open");
+    const menuBtn = document.getElementById("menuBtn");
+    menuBtn.onclick = () => setNavOpen(menuBtn.getAttribute("aria-expanded") !== "true");
+    document.getElementById("overlay").onclick = () => setNavOpen(false);
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && document.body.classList.contains("nav-open")) {
+        setNavOpen(false);
+        menuBtn.focus();
+      }
+    });
     const s = document.getElementById("search");
     s.addEventListener("input", () => search(s.value));
     s.addEventListener("keydown", e => { if (e.key === "Escape") { s.value = ""; search(""); } });
     document.getElementById("searchResults").addEventListener("click", () => { document.getElementById("searchResults").hidden = true; s.value = ""; });
+    // clavier : Ctrl+K ou « / » ouvre la recherche ; flèches pour parcourir les résultats
+    document.addEventListener("keydown", e => {
+      const typing = /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+      if ((e.key === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !typing)) { e.preventDefault(); s.focus(); s.select(); }
+    });
+    const rbox = document.getElementById("searchResults");
+    s.addEventListener("keydown", e => { if (e.key === "ArrowDown" && !rbox.hidden) { e.preventDefault(); const b = rbox.querySelector("button:not([disabled])"); if (b) b.focus(); } });
+    rbox.addEventListener("keydown", e => {
+      const bs = [...rbox.querySelectorAll("button:not([disabled])")], i = bs.indexOf(document.activeElement);
+      if (e.key === "ArrowDown" && i < bs.length - 1) { e.preventDefault(); bs[i + 1].focus(); }
+      if (e.key === "ArrowUp") { e.preventDefault(); (i > 0 ? bs[i - 1] : s).focus(); }
+      if (e.key === "Escape") { rbox.hidden = true; s.focus(); }
+    });
+    // lien d'évitement : ne pas toucher au routage par #hash
+    const skip = document.querySelector(".skip");
+    if (skip) skip.addEventListener("click", e => { e.preventDefault(); document.getElementById("main").focus(); });
+    // recherche lancée depuis le hub : index.html?q=...
+    const q0 = new URLSearchParams(location.search).get("q");
+    if (q0) setTimeout(() => { s.value = q0; search(q0); s.focus(); }, 50);
     const route = () => {
       render(location.hash.slice(1));
       const a = App._anchor; App._anchor = null;

@@ -22,7 +22,9 @@ Ce que vous pouvez faire sur le site :
 
 - **Langue :** bouton FR+ع / FR / ع.
 - **Thème :** bouton ◐ (clair / sombre).
-- **Recherche :** champ en haut de page.
+- **Recherche :** champ en haut de page, ou Ctrl+K / « / ». Flèches pour parcourir les résultats.
+- **Examens blancs :** mode examen chronométré (navigation entre questions, remise de copie, puis corrigé et auto-notation selon le barème).
+- **Hub :** le lien « Hub » en haut à gauche revient à l'accueil USTHB Learning Hub (`../index.html`).
 
 ### Version imprimable
 
@@ -51,7 +53,8 @@ Les adresses MAC et les sorties de commandes sont illustratives.
 ```
 index.html            coquille (barre, menu, zone de contenu)
 guide.html            guide imprimable
-css/style.css         thème clair/sombre, composants, impression
+css/tokens.css        jetons du design system (couleurs, polices, rayons) — partagés avec le hub
+css/style.css         composants, mise en page, RTL, impression
 js/core.js            moteur : pages, navigation, recherche, Q&R, progression
 js/topo.js            topologies SVG cliquables + lecteur d'animations
 js/widgets.js         calculatrices IP, simulateur IOS, QCM, générateur de sujets, glossaire
