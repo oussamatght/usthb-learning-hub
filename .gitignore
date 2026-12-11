@@ -1,0 +1,7 @@
+**/node_modules/
+course-materials/
+coursework/
+
+.env
+.env.*
+!.env.example
