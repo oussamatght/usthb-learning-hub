@@ -23,7 +23,8 @@
     exp: ["Explication pédagogique", "شرح تعليمي"],
     sup: ["Complément (hors cahier)", "معلومة إضافية (خارج الكراس)"],
     ex: ["Exercice nouveau", "تمرين جديد"],
-    exam: ["Examen blanc — non officiel", "امتحان تجريبي — غير رسمي"]
+    exam: ["Examen blanc — non officiel", "امتحان تجريبي — غير رسمي"],
+    reel: ["Sujet réel 2026 — corrigé non officiel", "امتحان حقيقي 2026 — تصحيح غير رسمي"]
   };
   H.chip = k => `<span class="chip ${k}">${CHIP[k][0]} · <span class="a">${CHIP[k][1]}</span></span>`;
   H.chips = (...ks) => `<div class="chips">${ks.map(k => typeof k === "string" && CHIP[k] ? H.chip(k) : k).join("")}</div>`;

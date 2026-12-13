@@ -45,6 +45,7 @@ Chaque bloc porte une étiquette :
 - **Complément (hors cahier).**
 - **Exercice nouveau.**
 - **Examen blanc — non officiel.**
+- **Sujet réel 2026 — corrigé non officiel** (page « Examen TP 2026 », `js/content/examen-reel.js`).
 
 Les adresses MAC et les sorties de commandes sont illustratives.
 

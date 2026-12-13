@@ -165,7 +165,7 @@ body.lang-ar .sec-h h2.ar { font-size: clamp(21px, 2.3vw, 26px); font-weight: 70
   color: var(--c, var(--muted)); background: color-mix(in srgb, var(--c, var(--muted)) 10%, transparent);
   border: 1px solid color-mix(in srgb, var(--c, var(--muted)) 28%, transparent); white-space: nowrap; }
 .chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-.chip.off { --c: var(--accent); } .chip.exp { --c: var(--muted); } .chip.sup { --c: var(--sup); } .chip.ex { --c: var(--ok); } .chip.exam { --c: var(--warn); }
+.chip.off { --c: var(--accent); } .chip.exp { --c: var(--muted); } .chip.sup { --c: var(--sup); } .chip.ex { --c: var(--ok); } .chip.exam { --c: var(--warn); } .chip.reel { --c: var(--accent); }
 .chip .a { font-family: var(--font-ar); font-weight: 500; }
 body.lang-fr .chip .a { display: none; }
 .src { display: inline-block; font: 12px var(--font-mono); color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; direction: ltr; unicode-bidi: isolate; }
