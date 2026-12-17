@@ -5,3 +5,7 @@ coursework/
 .env
 .env.*
 !.env.example
+
+# Extraction d'information: private course files and scratch work
+extraction-info/raw/
+extraction-info/work/

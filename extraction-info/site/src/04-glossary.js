@@ -1,0 +1,50 @@
+
+/* ============================ GLOSSARY ============================ */
+LESSONS.push({
+  id: 'glossary', icon: '📖',
+  title: ['Glossary', 'المسرد'], short: ['Glossary', 'المسرد'],
+  lead: ['Every term of the module in one simple sentence.', 'كل مصطلح في المادة بجملة بسيطة.'],
+  blocks: [WIDGET('glossary')]
+});
+
+const GLOSSARY = [
+  ['ANSI / Windows-1252', 'A 1-byte encoding for Western European languages (é = E9, œ = 9C).', 'ترميز بايت واحد للغات أوروبا الغربية (é = E9، œ = 9C).'],
+  ['ASCII', 'The oldest encoding: 128 characters, no accents.', 'أقدم ترميز: 128 محرفًا بلا حروف مشكّلة.'],
+  ['BOM (Byte Order Mark)', 'Special bytes at the start of a file: EF BB BF (UTF-8), FE FF (UTF-16 BE), FF FE (UTF-16 LE).', 'بايتات خاصة في أول الملف: EF BB BF ‏(UTF-8)، FE FF ‏(UTF-16 BE)، FF FE ‏(UTF-16 LE).'],
+  ['Big / Little Endian', 'Which byte of a 2-byte number comes first: the big end (00 E9) or the little end (E9 00).', 'أي بايت من العدد ذي البايتين يأتي أولًا: الكبير (00 E9) أم الصغير (E9 00).'],
+  ['Byte', '8 bits: a number from 0 to 255, written as 2 hex digits.', '8 بتات: عدد من 0 إلى 255 يُكتب برقمين ست عشريين.'],
+  ['Concordance', 'The list of all matches of a search with left and right context (concord.html).', 'قائمة بكل مطابقات البحث مع السياق الأيسر والأيمن (concord.html).'],
+  ['Context (right / left)', 'Text that must (or must not) be around a match, checked but not extracted: $[ … $] and $![ … $].', 'نص يجب (أو يجب ألا) يحيط بالمطابقة، يُفحص ولا يُستخرج: $[ … $] و$![ … $].'],
+  ['Corpus', 'A collection of texts to analyse (80jours.txt, corpus-medical.txt).', 'مجموعة نصوص للتحليل (80jours.txt وcorpus-medical.txt).'],
+  ['DELAF', 'Dictionary of inflected forms: form,lemma.CAT+sem:inflection.', 'قاموس الصيغ المصرّفة: form,lemma.CAT+sem:inflection.'],
+  ['DELAS', 'Dictionary of lemmas with the name of an inflection graph (algérien,AL+Hum).', 'قاموس اللِّمّات مع اسم رسم التصريف (algérien,AL+Hum).'],
+  ['Dela_fr.bin', 'The default French system dictionary of UNITEX.', 'القاموس الفرنسي النظامي الافتراضي في UNITEX.'],
+  ['Encoding', 'The code book that maps characters to bytes (UTF-8, Windows-1252…).', 'كتاب الشيفرة الذي يربط المحارف بالبايتات (UTF-8 وWindows-1252…).'],
+  ['Epsilon <E>', 'The empty word: used to make an element optional.', 'الكلمة الفارغة: تُستعمل لجعل عنصر اختياريًا.'],
+  ['EI (Extraction d\'information)', 'Pulling relevant facts (entities, relations) out of unstructured text.', 'التقاط حقائق مهمة (كيانات وعلاقات) من نص غير منظّم.'],
+  ['Filter (morphological)', 'A regular expression between << >> matching the letters of a word.', 'تعبير نمطي بين << >> يطابق حروف الكلمة.'],
+  ['FST (finite-state transducer)', 'The mathematical object behind a graph with outputs.', 'الكائن الرياضي وراء رسم له مخرجات.'],
+  ['Graph (.grf)', 'A drawn pattern (boxes + arrows) used to extract text.', 'نمط مرسوم (صناديق وأسهم) يُستعمل لاستخراج النص.'],
+  ['Inflection', 'Changing a word\'s ending for gender, number, person, tense.', 'تغيير نهاية الكلمة للجنس والعدد والشخص والزمن.'],
+  ['Input variable', 'Marks a part of the recognised text: $C( … $C), reused as $C$.', 'يعلّم جزءًا من النص المتعرَّف عليه: $C( … $C) ويُعاد استعماله $C$.'],
+  ['Kleene star *', 'Zero or more repetitions.', 'تكرار صفر مرة أو أكثر.'],
+  ['Lemma', 'The base form of a word (the dictionary entry): "mange" → "manger".', 'الصيغة الأساسية للكلمة (مدخل القاموس): «mange» ← «manger».'],
+  ['Lexical mask', 'A search request between < >, e.g. <N+z1>, <A:mp>.', 'طلب بحث بين < > مثل <N+z1> و<A:mp>.'],
+  ['Longest matches', 'Index mode that keeps only the longest match at a place.', 'نمط فهرسة يحتفظ بأطول مطابقة في المكان.'],
+  ['Merge / Replace', 'Output modes: insert next to the text / replace the text.', 'نمطا المخرجات: الإدراج بجانب النص / استبدال النص.'],
+  ['Named entity (NER)', 'A person, place, organisation, event, date… recognised in text.', 'شخص أو مكان أو منظمة أو حدث أو تاريخ… يُتعرَّف عليه في النص.'],
+  ['Negation !', 'Used in masks: <!DIC> = every unknown word.', 'يُستعمل في الأقنعة: <!DIC> = كل كلمة مجهولة.'],
+  ['NLP / TALN / TAL', 'Natural language processing.', 'معالجة اللغة الطبيعية.'],
+  ['Norm.txt', 'User file listing characters to normalise during preprocessing.', 'ملف المستخدم الذي يسرد المحارف المراد تطبيعها أثناء المعالجة المسبقة.'],
+  ['Output variable', 'Stores text produced by the grammar: $|ADJ( … $|ADJ).', 'يخزّن نصًا ينتجه الرسم: $|ADJ( … $|ADJ).'],
+  ['Posologie', 'Drug name + dose + rhythm + (time) + (duration).', 'اسم الدواء + الجرعة + الإيقاع + (الوقت) + (المدة).'],
+  ['Preprocessing', 'Normalisation, sentence splitting, tokenisation, applying dictionaries.', 'تطبيع وتقطيع الجمل وتقطيع tokens وتطبيق القواميس.'],
+  ['Sentence delimiter {S}', 'Marker UNITEX puts at the end of each sentence.', 'علامة يضعها UNITEX في نهاية كل جملة.'],
+  ['Subgraph', 'A graph called from another with :name.', 'رسم يُستدعى من آخر بـ :name.'],
+  ['subst.dic / subst.bin', 'Drug-name dictionary of the assignment (tag subst); .bin = compressed.', 'قاموس أسماء الأدوية في الواجب (الوسم subst)؛ .bin = مضغوط.'],
+  ['Token', 'A lexical unit: a word, a space, a punctuation mark, a number.', 'وحدة معجمية: كلمة أو فراغ أو علامة ترقيم أو رقم.'],
+  ['Transducer', 'A graph that produces outputs.', 'رسم ينتج مخرجات.'],
+  ['Unicode', 'A universal character set; UTF-8, UTF-16, UTF-32 are ways to write it as bytes.', 'مجموعة محارف عالمية؛ UTF-8 وUTF-16 وUTF-32 طرق لكتابتها بايتات.'],
+  ['UNITEX', 'Corpus-processing platform based on dictionaries and graphs.', 'منصة معالجة المدوّنات المبنية على القواميس والرسوم.'],
+  ['UTF-8 / UTF-16', 'Unicode encodings: 1–4 bytes per character / 2 or 4 bytes per character.', 'ترميزات Unicode: 1–4 بايتات للمحرف / بايتان أو 4.']
+];
