@@ -5,14 +5,55 @@
     {
       "source": "/(.*)",
       "headers": [
-        { "key": "X-Frame-Options", "value": "DENY" },
-        { "key": "X-Content-Type-Options", "value": "nosniff" },
-        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
       ]
     },
     {
       "source": "/(reseaux-site/img|reseaux-site/css|reseaux-site/js|assets)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=3600" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
+        }
+      ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/extraction-info",
+      "destination": "/extraction-info/site/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/extraction-info/",
+      "destination": "/extraction-info/site/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/extraction-info/site",
+      "destination": "/extraction-info/site/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/extraction-info/site/",
+      "destination": "/extraction-info/site/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/extraction",
+      "destination": "/extraction-info/site/index.html",
+      "permanent": false
     }
   ]
 }
